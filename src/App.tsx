@@ -29,9 +29,17 @@ function App() {
               height="235"
               className="h-12 w-auto md:h-14"
             />
-            <span className="font-display text-sm tracking-[0.32em] text-gold-hi md:text-base">
-              JULS APART
-            </span>
+            <div className="flex flex-col">
+              <span className="mb-1 font-display text-sm tracking-[0.32em] text-gold-hi md:text-base">
+                JULS APART
+              </span>
+              <span className="text-xs tracking-[0.32em] text-gold-hi md:text-[10px]">
+                APARTAMENTS FOR DAILY RENT
+              </span>
+              <span className="font-display text-xs tracking-[0.32em] text-gold-hi md:text-[10px]">
+                OSSETIA
+              </span>
+            </div>
           </div>
           <div
             aria-hidden="true"
