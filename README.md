@@ -1,19 +1,45 @@
-# Rent Calculator
+# Калькулятор посуточной аренды квартир
 
-Шаблон на React + TypeScript + Vite с Tailwind CSS v4 и Biome.
+Виджет для расчёта чистого дохода от посуточной аренды квартиры: выручка,
+комиссии площадок, налоги, высокий сезон, сравнение с долгосрочной арендой и
+точка окупаемости в ночах.
+
+Спецификация: [plan/Spec.md](plan/Spec.md) · План: [plan/Plan.md](plan/Plan.md)
 
 ## Стек
 
 - React 19 + TypeScript
 - Vite 8
 - Tailwind CSS v4 (`@tailwindcss/vite`)
+- Vitest + jsdom + Testing Library
 - Biome — линтер, форматтер и организация импортов
+
+## Запуск
+
+```bash
+npm install
+npm run dev
+```
+
+## Скрипты
+
+```bash
+npm run dev         # dev-сервер
+npm test            # тесты (vitest run)
+npm run test:watch  # тесты в watch-режиме
+npm run build       # проверка типов + production-сборка
+npm run preview     # предпросмотр сборки
+npm run typecheck   # проверка типов (tsc -b)
+npm run lint        # biome check
+npm run check:fix   # biome check --write (автоисправления)
+npm run format      # biome format --write
+```
 
 ## Настройка
 
 - `biome.json` — конфиг Biome, включая сортировку Tailwind-классов и React-правила.
   Путь к стилям для Tailwind-правил: `./src/index.css`.
-- `vite.config.ts` — подключены плагины `@vitejs/plugin-react` и `@tailwindcss/vite`.
+- `vite.config.ts` — плагины `@vitejs/plugin-react`, `@tailwindcss/vite` и настройки Vitest.
 - `src/index.css` — точка входа Tailwind (`@import "tailwindcss";`).
-- `tsconfig.app.json` / `tsconfig.node.json` — строгий TypeScript (`strict: true`).
-- Рекомендуемое расширение для VS Code: `biomejs.biome` (форматирование при сохранении).
+- `src/calculator/` — типы, дефолты, чистые расчёты (`parse.ts`, `format.ts`, `calc.ts`, `model.ts`) и UI-компоненты.
+- Рекомендуемое расширение для VS Code: `biomejs.biome`.
