@@ -3,11 +3,11 @@ import type { CalculatorState, Channel, TaxMode } from './types';
 export const DEFAULT_CHANNELS: Channel[] = [
   {
     name: 'Прямые брони (сайт, звонки, постоянные гости)',
-    share: '20',
+    share: '30',
     fee: '0',
   },
   { name: 'Авито', share: '50', fee: '15' },
-  { name: 'Суточно.ру', share: '30', fee: '15' },
+  { name: 'Суточно.ру', share: '20', fee: '15' },
   { name: 'Островок', share: '0', fee: '15' },
   { name: 'Яндекс Путешествия', share: '0', fee: '15' },
 ];
@@ -21,24 +21,24 @@ export const TAX_MODES: TaxMode[] = [
 ];
 
 export const DEFAULTS: CalculatorState = {
-  price: '3500',
+  price: '4000',
   loadMode: 'nights',
-  nights: '18',
+  nights: '14',
   loadPct: '60',
   stayLength: '2,5',
-  cleaning: '900',
-  utilities: '6000',
-  other: '2000',
+  cleaning: '1000',
+  utilities: '7000',
+  other: '0',
   taxMode: 'npd4',
-  customTaxRate: '6',
+  customTaxRate: '4',
   touristEnabled: false,
   touristRate: '2',
   touristInPrice: false,
   highSeason: false,
-  highMonths: '3',
+  highMonths: '2',
   highPrice: '5000',
-  highNights: '26',
+  highNights: '25',
   longRate: '35000',
-  longExpenses: '2000',
+  longExpenses: '3000',
   channels: DEFAULT_CHANNELS.map((channel) => ({ ...channel })),
 };
