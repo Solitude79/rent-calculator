@@ -9,19 +9,6 @@
 - Tailwind CSS v4 (`@tailwindcss/vite`)
 - Biome — линтер, форматтер и организация импортов
 
-## Скрипты
-
-```bash
-npm run dev         # запустить dev-сервер
-npm run build       # проверка типов + production-сборка
-npm run preview     # посмотреть production-сборку
-npm run typecheck   # проверка типов (tsc -b)
-npm run lint        # biome check (линтер + формат + импорты)
-npm run check       # то же, что lint
-npm run check:fix   # biome check --write (автоисправления)
-npm run format      # biome format --write
-```
-
 ## Настройка
 
 - `biome.json` — конфиг Biome, включая сортировку Tailwind-классов и React-правила.
