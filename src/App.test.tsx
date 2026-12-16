@@ -10,3 +10,8 @@ test('показывает заголовок страницы', () => {
     }),
   ).toBeInTheDocument();
 });
+
+test('рендерит калькулятор', () => {
+  render(<App />);
+  expect(screen.getByTestId('daily-rent-calculator')).toBeInTheDocument();
+});
