@@ -1,10 +1,10 @@
-import { NumberField } from './NumberField';
+import { NumberField } from '../ui/NumberField';
 import {
   cardClass,
   cardCoreClass,
   checkboxClass,
   checkboxLabelClass,
-} from './styles';
+} from '../ui/styles';
 
 interface HighSeasonBlockProps {
   enabled: boolean;

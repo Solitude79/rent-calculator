@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { TAX_MODES } from '../defaults';
 import type { TaxModeId } from '../types';
-import { NumberField } from './NumberField';
+import { NumberField } from '../ui/NumberField';
 import {
   cardClass,
   cardCoreClass,
@@ -10,7 +10,7 @@ import {
   fieldLabelClass,
   sectionTitleClass,
   selectClass,
-} from './styles';
+} from '../ui/styles';
 
 interface TaxBlockProps {
   taxMode: TaxModeId;

@@ -5,7 +5,7 @@ import {
   cardCoreClass,
   compactInputClass,
   sectionTitleClass,
-} from './styles';
+} from '../ui/styles';
 
 interface ChannelsEditorProps {
   channels: Channel[];

@@ -1,5 +1,5 @@
-import { NumberField } from './NumberField';
-import { cardClass, cardCoreClass, sectionTitleClass } from './styles';
+import { NumberField } from '../ui/NumberField';
+import { cardClass, cardCoreClass, sectionTitleClass } from '../ui/styles';
 
 interface LongTermBlockProps {
   rate: string;

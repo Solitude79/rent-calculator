@@ -1,7 +1,7 @@
 import { formatPercent, formatRub, formatStays } from '../format';
 import type { ResultModel } from '../types';
-import { ResultRow } from './ResultRow';
-import { cardClass, cardCoreClass, dividerClass } from './styles';
+import { ResultRow } from '../ui/ResultRow';
+import { cardClass, cardCoreClass, dividerClass } from '../ui/styles';
 
 interface ResultPanelProps {
   model: ResultModel;
