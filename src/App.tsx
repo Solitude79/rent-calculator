@@ -23,7 +23,7 @@ function App() {
         <header className="mb-8 flex flex-col items-center gap-4 text-center md:mb-10">
           <div className="flex items-center gap-3">
             <img
-              src="/logo-icon.png"
+              src={`${import.meta.env.BASE_URL}logo-icon.png`}
               alt=""
               width="180"
               height="235"
