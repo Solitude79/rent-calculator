@@ -4,6 +4,9 @@
 комиссии площадок, налоги, высокий сезон, сравнение с долгосрочной арендой и
 точка окупаемости в ночах.
 
+Оформление — в фирменном стиле [JULS APART](https://julsapart.com/): тёмный
+изумрудный фон, золотая фольга и тонкие линии, шрифты Prata и Manrope.
+
 Спецификация: [plan/Spec.md](plan/Spec.md) · План: [plan/Plan.md](plan/Plan.md)
 
 ## Стек
@@ -40,6 +43,10 @@ npm run format      # biome format --write
 - `biome.json` — конфиг Biome, включая сортировку Tailwind-классов и React-правила.
   Путь к стилям для Tailwind-правил: `./src/index.css`.
 - `vite.config.ts` — плагины `@vitejs/plugin-react`, `@tailwindcss/vite` и настройки Vitest.
-- `src/index.css` — точка входа Tailwind (`@import "tailwindcss";`).
+- `src/index.css` — точка входа Tailwind (`@import "tailwindcss";`), фирменные
+  токены (цвета, шрифты Prata/Manrope), `@font-face` и декоративные классы
+  (`.dr-card`, `.dr-foil`, `.dr-grain`).
+- `public/fonts/`, `public/logo-icon.png`, `public/favicon-32.png` — шрифты и
+  иконки для оформления в стиле JULS APART.
 - `src/calculator/` — типы, дефолты, чистые расчёты (`parse.ts`, `format.ts`, `calc.ts`, `model.ts`) и UI-компоненты.
 - Рекомендуемое расширение для VS Code: `biomejs.biome`.

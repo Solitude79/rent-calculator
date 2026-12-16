@@ -8,14 +8,20 @@ import { HighSeasonBlock } from './parts/HighSeasonBlock';
 import { LongTermBlock } from './parts/LongTermBlock';
 import { NumberField } from './parts/NumberField';
 import { ResultPanel } from './parts/ResultPanel';
+import {
+  cardClass,
+  cardCoreClass,
+  fieldInputClass,
+  fieldLabelBaseClass,
+  hintClass,
+  sectionTitleClass,
+} from './parts/styles';
 import { TaxBlock } from './parts/TaxBlock';
 import type { CalculatorState, TaxModeId } from './types';
 
-const inputClass =
-  'w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500';
-
-const activeButtonClass = 'border-sky-600 bg-sky-600 text-white';
-const inactiveButtonClass = 'border-slate-300 text-slate-700';
+const activeButtonClass =
+  'bg-[linear-gradient(168deg,#f0d79a_0%,#c9a24c_46%,#a8832f_100%)] text-velvet-0 shadow-[0_6px_16px_-8px_rgba(201,162,76,0.9)]';
+const inactiveButtonClass = 'text-cream/60 hover:text-gold-hi';
 
 export function DailyRentCalculator() {
   const [state, setState] = useState<CalculatorState>(() => ({
@@ -60,91 +66,104 @@ export function DailyRentCalculator() {
       data-testid="daily-rent-calculator"
     >
       <div className="space-y-5">
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-          Цифры по умолчанию — пример однокомнатной квартиры, замените своими.
+        <p className="flex items-start gap-3 rounded-2xl border border-gold/30 bg-gold/[0.08] p-4 text-[13px] leading-relaxed text-gold-hi">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="mt-0.5 size-4 shrink-0 text-gold"
+          >
+            <path
+              fill="currentColor"
+              d="M8 0c.6 4.7 3.3 7.4 8 8-4.7.6-7.4 3.3-8 8-.6-4.7-3.3-7.4-8-8 4.7-.6 7.4-3.3 8-8Z"
+            />
+          </svg>
+          <span>
+            Цифры по умолчанию — пример однокомнатной квартиры, замените своими.
+          </span>
         </p>
 
-        <section className="space-y-4 rounded-xl border border-slate-200 p-4">
-          <h2 className="text-base font-semibold text-slate-900">Основное</h2>
+        <section className={cardClass}>
+          <div className={`${cardCoreClass} space-y-4 p-4 sm:p-5`}>
+            <h2 className={sectionTitleClass}>Основное</h2>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <NumberField
-              label="Цена за ночь, ₽"
-              value={state.price}
-              onChange={(value) => setField('price', value)}
-            />
-
-            <div>
-              <div className="mb-1 flex items-center justify-between gap-2">
-                <span className="text-sm font-medium text-slate-700">
-                  Загрузка
-                </span>
-                <div className="flex gap-1">
-                  <button
-                    type="button"
-                    aria-pressed={isNightsMode}
-                    onClick={() => setField('loadMode', 'nights')}
-                    className={`rounded-lg border px-2.5 py-2 text-sm whitespace-nowrap ${
-                      isNightsMode ? activeButtonClass : inactiveButtonClass
-                    }`}
-                  >
-                    ночей/мес
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={!isNightsMode}
-                    onClick={() => setField('loadMode', 'pct')}
-                    className={`rounded-lg border px-2.5 py-2 text-sm whitespace-nowrap ${
-                      isNightsMode ? inactiveButtonClass : activeButtonClass
-                    }`}
-                  >
-                    %
-                  </button>
-                </div>
-              </div>
-              <input
-                type="text"
-                inputMode="decimal"
-                aria-label={
-                  isNightsMode ? 'Занятых ночей в месяц' : 'Загрузка, %'
-                }
-                value={isNightsMode ? state.nights : state.loadPct}
-                onChange={(event) =>
-                  setField(
-                    isNightsMode ? 'nights' : 'loadPct',
-                    event.target.value,
-                  )
-                }
-                className={inputClass}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <NumberField
+                label="Цена за ночь, ₽"
+                value={state.price}
+                onChange={(value) => setField('price', value)}
               />
-              <p className="mt-1 text-xs text-slate-500">{loadHint}</p>
+
+              <div>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className={fieldLabelBaseClass}>Загрузка</span>
+                  <div className="inline-flex rounded-full border border-gold/20 bg-velvet-0/60 p-1">
+                    <button
+                      type="button"
+                      aria-pressed={isNightsMode}
+                      onClick={() => setField('loadMode', 'nights')}
+                      className={`rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase transition-colors ${
+                        isNightsMode ? activeButtonClass : inactiveButtonClass
+                      }`}
+                    >
+                      ночей/мес
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={!isNightsMode}
+                      onClick={() => setField('loadMode', 'pct')}
+                      className={`rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase transition-colors ${
+                        isNightsMode ? inactiveButtonClass : activeButtonClass
+                      }`}
+                    >
+                      %
+                    </button>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  aria-label={
+                    isNightsMode ? 'Занятых ночей в месяц' : 'Загрузка, %'
+                  }
+                  value={isNightsMode ? state.nights : state.loadPct}
+                  onChange={(event) =>
+                    setField(
+                      isNightsMode ? 'nights' : 'loadPct',
+                      event.target.value,
+                    )
+                  }
+                  className={fieldInputClass}
+                />
+                <p className={hintClass}>{loadHint}</p>
+              </div>
+
+              <NumberField
+                label="Средний срок проживания, ночей"
+                value={state.stayLength}
+                onChange={(value) => setField('stayLength', value)}
+                hint={`Заездов в месяц: ${formatStays(model.month.stays)}`}
+              />
+
+              <NumberField
+                label="Уборка и бельё за заезд, ₽"
+                value={state.cleaning}
+                onChange={(value) => setField('cleaning', value)}
+              />
+
+              <NumberField
+                label="Коммунальные и интернет, ₽ в месяц"
+                value={state.utilities}
+                onChange={(value) => setField('utilities', value)}
+              />
+
+              <NumberField
+                label="Прочие расходы, ₽ в месяц"
+                value={state.other}
+                onChange={(value) => setField('other', value)}
+                hint="Расходники, мелкий ремонт, взносы ИП"
+              />
             </div>
-
-            <NumberField
-              label="Средний срок проживания, ночей"
-              value={state.stayLength}
-              onChange={(value) => setField('stayLength', value)}
-              hint={`Заездов в месяц: ${formatStays(model.month.stays)}`}
-            />
-
-            <NumberField
-              label="Уборка и бельё за заезд, ₽"
-              value={state.cleaning}
-              onChange={(value) => setField('cleaning', value)}
-            />
-
-            <NumberField
-              label="Коммунальные и интернет, ₽ в месяц"
-              value={state.utilities}
-              onChange={(value) => setField('utilities', value)}
-            />
-
-            <NumberField
-              label="Прочие расходы, ₽ в месяц"
-              value={state.other}
-              onChange={(value) => setField('other', value)}
-              hint="Расходники, мелкий ремонт, взносы ИП"
-            />
           </div>
         </section>
 

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { fieldInputClass, fieldLabelClass, hintClass } from './styles';
 
 interface NumberFieldProps {
   id?: string;
@@ -26,22 +27,20 @@ export function NumberField({
 
   return (
     <div className={className}>
-      <label
-        htmlFor={inputId}
-        className="mb-1 block text-sm font-medium text-slate-700"
-      >
+      <label htmlFor={inputId} className={fieldLabelClass}>
         {label}
       </label>
       <input
         id={inputId}
         type="text"
         inputMode={inputMode}
+        autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-label={ariaLabel}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+        className={fieldInputClass}
       />
-      {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
+      {hint ? <p className={hintClass}>{hint}</p> : null}
     </div>
   );
 }

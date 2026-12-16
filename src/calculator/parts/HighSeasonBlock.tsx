@@ -1,4 +1,10 @@
 import { NumberField } from './NumberField';
+import {
+  cardClass,
+  cardCoreClass,
+  checkboxClass,
+  checkboxLabelClass,
+} from './styles';
 
 interface HighSeasonBlockProps {
   enabled: boolean;
@@ -22,35 +28,41 @@ export function HighSeasonBlock({
   onNightsChange,
 }: HighSeasonBlockProps) {
   return (
-    <section className="space-y-4 rounded-xl border border-slate-200 p-4">
-      <label className="flex cursor-pointer items-start gap-2 text-sm font-medium text-slate-700">
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) => onEnabledChange(event.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-sky-600"
-        />
-        <span>
-          Учесть высокий сезон (другая цена и загрузка в часть месяцев)
-        </span>
-      </label>
+    <section className={cardClass}>
+      <div className={`${cardCoreClass} space-y-4 p-4 sm:p-5`}>
+        <label className={checkboxLabelClass}>
+          <input
+            type="checkbox"
+            checked={enabled}
+            onChange={(event) => onEnabledChange(event.target.checked)}
+            className={checkboxClass}
+          />
+          <span>
+            Учесть высокий сезон (другая цена и загрузка в часть месяцев)
+          </span>
+        </label>
 
-      {enabled ? (
-        <div className="grid grid-cols-3 gap-3">
-          <NumberField
-            label="Месяцев"
-            value={months}
-            onChange={onMonthsChange}
-            inputMode="numeric"
-          />
-          <NumberField label="Цена, ₽" value={price} onChange={onPriceChange} />
-          <NumberField
-            label="Ночей/мес"
-            value={nights}
-            onChange={onNightsChange}
-          />
-        </div>
-      ) : null}
+        {enabled ? (
+          <div className="grid grid-cols-3 gap-2.5 border-t border-gold/15 pt-4 sm:gap-3">
+            <NumberField
+              label="Месяцев"
+              value={months}
+              onChange={onMonthsChange}
+              inputMode="numeric"
+            />
+            <NumberField
+              label="Цена, ₽"
+              value={price}
+              onChange={onPriceChange}
+            />
+            <NumberField
+              label="Ночей/мес"
+              value={nights}
+              onChange={onNightsChange}
+            />
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

@@ -9,14 +9,14 @@ export function ResultRow({
   label,
   value,
   valueTestId,
-  valueClassName = 'text-slate-900',
+  valueClassName = 'text-cream',
 }: ResultRowProps) {
   return (
-    <div className="flex items-baseline justify-between gap-4 text-sm">
-      <span className="text-slate-600">{label}</span>
+    <div className="flex items-baseline justify-between gap-4 text-[13px]">
+      <span className="leading-relaxed text-cream/60">{label}</span>
       <span
         data-testid={valueTestId}
-        className={`font-medium whitespace-nowrap ${valueClassName}`}
+        className={`font-medium whitespace-nowrap tabular-nums ${valueClassName}`}
       >
         {value}
       </span>

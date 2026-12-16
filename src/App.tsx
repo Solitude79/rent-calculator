@@ -2,12 +2,50 @@ import { DailyRentCalculator } from './calculator/DailyRentCalculator';
 
 function App() {
   return (
-    <main className="container mx-auto max-w-5xl px-4 py-10 md:py-14">
-      <h1 className="mb-4 text-3xl leading-tight font-bold tracking-tight md:text-5xl">
-        Калькулятор посуточной аренды квартир
-      </h1>
-      <DailyRentCalculator />
-    </main>
+    <div className="relative min-h-screen overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-[24rem] -left-[18rem] size-[48rem] rounded-full bg-[radial-gradient(circle,rgba(28,100,80,0.5),transparent_68%)] blur-3xl" />
+        <div className="absolute top-[28%] -right-[22rem] size-[46rem] rounded-full bg-[radial-gradient(circle,rgba(13,74,68,0.42),transparent_66%)] blur-3xl" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="dr-grain pointer-events-none fixed inset-0 z-50"
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-50 h-0.5 bg-[linear-gradient(90deg,transparent,#7e5f26_12%,#f0d79a_50%,#7e5f26_88%,transparent)] opacity-90"
+      />
+
+      <main className="relative z-10 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 md:py-16">
+        <header className="mb-8 flex flex-col items-center gap-4 text-center md:mb-10">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-icon.png"
+              alt=""
+              width="180"
+              height="235"
+              className="h-12 w-auto md:h-14"
+            />
+            <span className="font-display text-sm tracking-[0.32em] text-gold-hi md:text-base">
+              JULS APART
+            </span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="h-px w-24 bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+          />
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-balance text-cream sm:text-4xl md:text-[44px]">
+            Калькулятор <span className="dr-foil">посуточной аренды</span>{' '}
+            квартир
+          </h1>
+        </header>
+
+        <DailyRentCalculator />
+      </main>
+    </div>
   );
 }
 
