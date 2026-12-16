@@ -1,0 +1,91 @@
+import { render, screen } from '@testing-library/react';
+import { DEFAULTS } from '../defaults';
+import { buildResult } from '../model';
+import { ResultPanel } from './ResultPanel';
+
+const model = () => buildResult(DEFAULTS);
+
+test('дефолтные цифры в панели', () => {
+  render(<ResultPanel model={model()} />);
+  expect(screen.getByTestId('dr-net-month')).toHaveTextContent('38 440 ₽');
+  expect(screen.getByTestId('dr-net-year')).toHaveTextContent('461 280 ₽');
+  expect(screen.getByTestId('dr-diff')).toHaveTextContent('+ 6 840 ₽');
+  expect(screen.getByTestId('dr-diff')).toHaveClass('text-emerald-700');
+  expect(screen.getByText('16 ноч./мес')).toBeInTheDocument();
+  expect(screen.getByText('Выручка: 3 500 ₽ × 18 ноч.')).toBeInTheDocument();
+  expect(screen.getByText('Комиссии площадок (12 %)')).toBeInTheDocument();
+  expect(screen.getByText('Уборка и бельё (7,2 заезд.)')).toBeInTheDocument();
+});
+
+test('отрицательная разница — красная и с минусом', () => {
+  const m = buildResult({ ...DEFAULTS, longRate: '60000' });
+  render(<ResultPanel model={m} />);
+  expect(screen.getByTestId('dr-diff')).toHaveTextContent('− ');
+  expect(screen.getByTestId('dr-diff')).toHaveClass('text-rose-700');
+  expect(
+    screen.getByText(/Сейчас долгосрочная аренда выгоднее/),
+  ).toBeInTheDocument();
+});
+
+test('тур. налог сверху и в цене подписан по-разному', () => {
+  const { rerender } = render(
+    <ResultPanel model={buildResult({ ...DEFAULTS, touristEnabled: true })} />,
+  );
+  expect(
+    screen.getByText('Туристический налог (сверху, платит гость)'),
+  ).toBeInTheDocument();
+  rerender(
+    <ResultPanel
+      model={buildResult({
+        ...DEFAULTS,
+        touristEnabled: true,
+        touristInPrice: true,
+      })}
+    />,
+  );
+  expect(
+    screen.getByText('Туристический налог (из выручки)'),
+  ).toBeInTheDocument();
+});
+
+test('высокий сезон показывает обычный месяц, сезон, среднее', () => {
+  const m = buildResult({
+    ...DEFAULTS,
+    highSeason: true,
+    highMonths: '3',
+    highPrice: '5000',
+    highNights: '26',
+  });
+  render(<ResultPanel model={m} />);
+  expect(screen.getByText('Обычный месяц')).toBeInTheDocument();
+  expect(screen.getByText('Чистый доход в обычный месяц')).toBeInTheDocument();
+  expect(
+    screen.getByText('Высокий сезон: 91 840 ₽ × 3 мес.'),
+  ).toBeInTheDocument();
+  expect(screen.getByText('В среднем в месяц')).toBeInTheDocument();
+});
+
+test('минус и лимит НПД', () => {
+  const negative = buildResult({
+    ...DEFAULTS,
+    price: '100',
+    nights: '0',
+  });
+  const { rerender } = render(<ResultPanel model={negative} />);
+  expect(screen.getByText(/работает в минус/)).toBeInTheDocument();
+  rerender(
+    <ResultPanel
+      model={buildResult({
+        ...DEFAULTS,
+        price: '10000',
+        nights: '30',
+      })}
+    />,
+  );
+  expect(screen.getByText(/больше лимита НПД 2,4 млн/)).toBeInTheDocument();
+});
+
+test('бесконечная окупаемость — «не догоняет»', () => {
+  render(<ResultPanel model={buildResult({ ...DEFAULTS, price: '100' })} />);
+  expect(screen.getByText('не догоняет')).toBeInTheDocument();
+});
