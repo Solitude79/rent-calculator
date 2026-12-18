@@ -75,48 +75,56 @@ export function DailyRentCalculator() {
           </span>
         </p>
 
-        <BasicBlock
-          state={state}
-          onFieldChange={setField}
-          nights={model.nights}
-          monthStays={model.month.stays}
-          loadPct={model.loadPct}
-        />
+        <div id="basic" className="scroll-mt-6">
+          <BasicBlock
+            state={state}
+            onFieldChange={setField}
+            nights={model.nights}
+            monthStays={model.month.stays}
+            loadPct={model.loadPct}
+          />
+        </div>
 
-        <ChannelsEditor
-          channels={state.channels}
-          onCellChange={handleChannelChange}
-          sharesSum={sharesSum}
-          commission={model.costs.commission}
-        />
+        <div id="channels" className="scroll-mt-6">
+          <ChannelsEditor
+            channels={state.channels}
+            onCellChange={handleChannelChange}
+            sharesSum={sharesSum}
+            commission={model.costs.commission}
+          />
+        </div>
 
-        <TaxBlock
-          taxMode={state.taxMode}
-          onTaxModeChange={(value) => setField('taxMode', value as TaxModeId)}
-          customTaxRate={state.customTaxRate}
-          onCustomTaxRateChange={(value) => setField('customTaxRate', value)}
-          touristEnabled={state.touristEnabled}
-          onTouristEnabledChange={(checked) =>
-            setField('touristEnabled', checked)
-          }
-          touristRate={state.touristRate}
-          onTouristRateChange={(value) => setField('touristRate', value)}
-          touristInPrice={state.touristInPrice}
-          onTouristInPriceChange={(checked) =>
-            setField('touristInPrice', checked)
-          }
-        />
+        <div id="taxes" className="scroll-mt-6">
+          <TaxBlock
+            taxMode={state.taxMode}
+            onTaxModeChange={(value) => setField('taxMode', value as TaxModeId)}
+            customTaxRate={state.customTaxRate}
+            onCustomTaxRateChange={(value) => setField('customTaxRate', value)}
+            touristEnabled={state.touristEnabled}
+            onTouristEnabledChange={(checked) =>
+              setField('touristEnabled', checked)
+            }
+            touristRate={state.touristRate}
+            onTouristRateChange={(value) => setField('touristRate', value)}
+            touristInPrice={state.touristInPrice}
+            onTouristInPriceChange={(checked) =>
+              setField('touristInPrice', checked)
+            }
+          />
+        </div>
 
-        <HighSeasonBlock
-          enabled={state.highSeason}
-          onEnabledChange={(checked) => setField('highSeason', checked)}
-          months={state.highMonths}
-          onMonthsChange={(value) => setField('highMonths', value)}
-          price={state.highPrice}
-          onPriceChange={(value) => setField('highPrice', value)}
-          nights={state.highNights}
-          onNightsChange={(value) => setField('highNights', value)}
-        />
+        <div id="high-season" className="scroll-mt-6">
+          <HighSeasonBlock
+            enabled={state.highSeason}
+            onEnabledChange={(checked) => setField('highSeason', checked)}
+            months={state.highMonths}
+            onMonthsChange={(value) => setField('highMonths', value)}
+            price={state.highPrice}
+            onPriceChange={(value) => setField('highPrice', value)}
+            nights={state.highNights}
+            onNightsChange={(value) => setField('highNights', value)}
+          />
+        </div>
 
         <LongTermBlock
           rate={state.longRate}

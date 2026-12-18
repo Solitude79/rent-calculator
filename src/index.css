@@ -93,6 +93,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .dr-card {
   padding: 0;
   border: 1px solid rgba(53, 83, 68, 0.1);
