@@ -7,12 +7,12 @@ const model = () => buildResult(DEFAULTS);
 
 test('дефолтные цифры в панели', () => {
   render(<ResultPanel model={model()} />);
-  expect(screen.getByTestId('dr-net-month')).toHaveTextContent('38 440 ₽');
-  expect(screen.getByTestId('dr-net-year')).toHaveTextContent('461 280 ₽');
-  expect(screen.getByTestId('dr-diff')).toHaveTextContent('+ 6 840 ₽');
+  expect(screen.getByTestId('dr-net-month')).toHaveTextContent('43 780 ₽');
+  expect(screen.getByTestId('dr-net-year')).toHaveTextContent('525 360 ₽');
+  expect(screen.getByTestId('dr-diff')).toHaveTextContent('+ 9 800 ₽');
   expect(screen.getByTestId('dr-diff')).toHaveClass('text-emerald-700');
-  expect(screen.getByText('16 ноч./мес')).toBeInTheDocument();
-  expect(screen.getByText('Выручка: 3 500 ₽ × 18 ноч.')).toBeInTheDocument();
+  expect(screen.getByText('15 ноч./мес')).toBeInTheDocument();
+  expect(screen.getByText('Выручка: 4 000 ₽ × 18 ноч.')).toBeInTheDocument();
   expect(screen.getByText('Комиссии площадок (12 %)')).toBeInTheDocument();
   expect(screen.getByText('Уборка и бельё (7,2 заезд.)')).toBeInTheDocument();
 });
@@ -53,14 +53,14 @@ test('высокий сезон показывает обычный месяц, 
     ...DEFAULTS,
     highSeason: true,
     highMonths: '3',
-    highPrice: '5000',
+    highPrice: '5500',
     highNights: '26',
   });
   render(<ResultPanel model={m} />);
   expect(screen.getByText('Обычный месяц')).toBeInTheDocument();
   expect(screen.getByText('Чистый доход в обычный месяц')).toBeInTheDocument();
   expect(
-    screen.getByText('Высокий сезон: 91 840 ₽ × 3 мес.'),
+    screen.getByText('Высокий сезон: 100 220 ₽ × 3 мес.'),
   ).toBeInTheDocument();
   expect(screen.getByText('В среднем в месяц')).toBeInTheDocument();
 });

@@ -21,14 +21,14 @@ export const TAX_MODES: TaxMode[] = [
 ];
 
 export const DEFAULTS: CalculatorState = {
-  price: '3500',
+  price: '4000',
   loadMode: 'nights',
   nights: '18',
   loadPct: '60',
   stayLength: '2,5',
-  cleaning: '900',
-  utilities: '6000',
-  other: '2000',
+  cleaning: '1000',
+  utilities: '7000',
+  other: '2500',
   taxMode: 'npd4',
   customTaxRate: '6',
   touristEnabled: false,
@@ -36,9 +36,9 @@ export const DEFAULTS: CalculatorState = {
   touristInPrice: false,
   highSeason: false,
   highMonths: '3',
-  highPrice: '5000',
+  highPrice: '5500',
   highNights: '26',
-  longRate: '35000',
-  longExpenses: '2000',
+  longRate: '38000',
+  longExpenses: '2500',
   channels: DEFAULT_CHANNELS.map((channel) => ({ ...channel })),
 };
