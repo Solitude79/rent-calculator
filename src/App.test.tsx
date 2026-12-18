@@ -15,7 +15,7 @@ test('показывает логотип бренда', () => {
   render(<App />);
   expect(screen.getByRole('img', { name: 'juls apart.' })).toHaveAttribute(
     'src',
-    expect.stringContaining('brand/logo-color.png'),
+    expect.stringContaining('icons/juls-apart-logo-color.svg'),
   );
 });
 
