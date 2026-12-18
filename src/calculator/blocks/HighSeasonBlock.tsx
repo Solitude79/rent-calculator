@@ -43,7 +43,7 @@ export function HighSeasonBlock({
         </label>
 
         {enabled ? (
-          <div className="grid grid-cols-3 gap-2.5 border-t border-gold/15 pt-4 sm:gap-3">
+          <div className="grid grid-cols-3 gap-2.5 border-t border-forest/10 pt-4 sm:gap-3">
             <NumberField
               label="Месяцев"
               value={months}

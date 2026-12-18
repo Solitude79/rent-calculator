@@ -29,14 +29,14 @@ export function ChannelsEditor({
           <h2 className={sectionTitleClass}>
             Откуда брони и сколько берёт площадка
           </h2>
-          <p className="text-xs leading-relaxed text-cream/55">
+          <p className="text-xs leading-relaxed text-forest-muted">
             Комиссия 15 % — пример. Впишите ставку из своего договора или
             личного кабинета площадки. Доля — какая часть ночей приходит через
             канал.
           </p>
         </div>
 
-        <div className="grid grid-cols-[1fr_4.5rem_4.5rem] gap-2 border-b border-gold/15 pb-2 text-[10px] font-semibold tracking-[0.04em] whitespace-nowrap text-gold/80 uppercase">
+        <div className="grid grid-cols-[1fr_4.5rem_4.5rem] gap-2 border-b border-forest/10 pb-2 text-[10px] font-semibold tracking-[0.04em] whitespace-nowrap text-forest-muted uppercase">
           <span>Канал</span>
           <span className="text-right">Доля, %</span>
           <span className="text-right">Комиссия, %</span>
@@ -48,7 +48,7 @@ export function ChannelsEditor({
               key={channel.name}
               className="grid grid-cols-[1fr_4.5rem_4.5rem] items-center gap-2"
             >
-              <span className="text-[13px] leading-snug text-cream/85">
+              <span className="text-[13px] leading-snug text-forest/85">
                 {channel.name}
               </span>
               <input
@@ -75,9 +75,9 @@ export function ChannelsEditor({
           ))}
         </div>
 
-        <p className="rounded-xl border border-gold/15 bg-gold/[0.06] px-3.5 py-2.5 text-[13px] leading-relaxed text-cream/65">
+        <p className="rounded-xl border border-forest/10 bg-sage/15 px-3.5 py-2.5 text-[13px] leading-relaxed text-forest-muted">
           Средняя комиссия:{' '}
-          <strong className="font-semibold text-gold-hi">
+          <strong className="font-semibold text-forest">
             {formatPercent(commission * 100)}
           </strong>
           {showSumWarning ? (

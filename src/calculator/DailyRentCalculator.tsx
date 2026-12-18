@@ -48,16 +48,27 @@ export function DailyRentCalculator() {
       data-testid="daily-rent-calculator"
     >
       <div className="space-y-5">
-        <p className="flex items-start gap-3 rounded-2xl border border-gold/30 bg-gold/[0.08] p-4 text-[13px] leading-relaxed text-gold-hi">
+        <p className="flex items-start gap-3 rounded-2xl border border-honey/60 bg-honey/25 p-4 text-[13px] leading-relaxed text-forest">
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"
-            className="mt-0.5 size-4 shrink-0 text-gold"
+            className="mt-0.5 size-4 shrink-0 text-forest"
           >
-            <path
-              fill="currentColor"
-              d="M8 0c.6 4.7 3.3 7.4 8 8-4.7.6-7.4 3.3-8 8-.6-4.7-3.3-7.4-8-8 4.7-.6 7.4-3.3 8-8Z"
+            <circle
+              cx="8"
+              cy="8"
+              r="6.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
             />
+            <path
+              d="M8 7.2v3.6"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <circle cx="8" cy="5" r="0.9" fill="currentColor" />
           </svg>
           <span>
             Цифры по умолчанию — пример однокомнатной квартиры, замените своими.

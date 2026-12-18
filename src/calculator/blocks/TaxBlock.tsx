@@ -64,7 +64,7 @@ export function TaxBlock({
             <svg
               aria-hidden="true"
               viewBox="0 0 12 8"
-              className="pointer-events-none absolute top-1/2 right-4 h-2 w-3 -translate-y-1/2 fill-none stroke-gold stroke-[1.5]"
+              className="pointer-events-none absolute top-1/2 right-4 h-2 w-3 -translate-y-1/2 fill-none stroke-forest stroke-[1.5]"
             >
               <path
                 d="M1 1.5 6 6.5l5-5"
@@ -83,7 +83,7 @@ export function TaxBlock({
           />
         ) : null}
 
-        <p className="text-xs leading-relaxed text-cream/50">
+        <p className="text-xs leading-relaxed text-forest-muted">
           Налог считается со всей выручки: при НПД и УСН «доходы» расходы базу
           не уменьшают.
         </p>
@@ -100,7 +100,7 @@ export function TaxBlock({
           </label>
 
           {touristEnabled ? (
-            <div className="space-y-3 rounded-2xl border border-gold/15 bg-velvet-0/30 p-3.5">
+            <div className="space-y-3 rounded-2xl border border-forest/10 bg-ivory p-3.5">
               <NumberField
                 label="Ставка муниципалитета, %"
                 value={touristRate}

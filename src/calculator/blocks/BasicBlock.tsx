@@ -33,9 +33,8 @@ interface BasicBlockProps {
   loadPct: number;
 }
 
-const activeButtonClass =
-  'bg-[linear-gradient(168deg,#f0d79a_0%,#c9a24c_46%,#a8832f_100%)] text-velvet-0 shadow-[0_6px_16px_-8px_rgba(201,162,76,0.9)]';
-const inactiveButtonClass = 'text-cream/60 hover:text-gold-hi';
+const activeButtonClass = 'bg-forest text-white';
+const inactiveButtonClass = 'text-forest-muted hover:text-forest';
 const fieldsRowClass =
   'grid gap-y-4 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-0 sm:[&>*]:row-span-3 sm:[&>*]:grid sm:[&>*]:grid-rows-subgrid';
 
@@ -77,7 +76,7 @@ export function BasicBlock({
             <div>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <span className={fieldLabelBaseClass}>Загрузка</span>
-                <div className="inline-flex rounded-full border border-gold/20 bg-velvet-0/60 p-1">
+                <div className="inline-flex rounded-full border border-forest/10 bg-ivory p-1">
                   <button
                     type="button"
                     aria-pressed={isNightsMode}

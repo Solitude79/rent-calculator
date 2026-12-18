@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Prata";
+  font-family: "Jost";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/prata-cyrillic.woff2") format("woff2");
+  src: url("/fonts/jost-cyrillic.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: "Prata";
+  font-family: "Jost";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/prata-latin.woff2") format("woff2");
+  src: url("/fonts/jost-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
@@ -43,29 +43,29 @@
 }
 
 @theme {
-  --font-display: "Prata", "Bodoni 72", "Playfair Display", Georgia, serif;
+  --font-display: "Jost", "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-ui: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  --color-void: #020b09;
-  --color-velvet-0: #04150f;
-  --color-velvet-1: #082019;
-  --color-velvet-2: #0c2a21;
-  --color-velvet-3: #12382c;
+  --color-forest: #355344;
+  --color-forest-deep: #2a4337;
+  --color-forest-muted: #5a6f63;
 
-  --color-gold: #c9a24c;
-  --color-gold-hi: #f0d79a;
-  --color-gold-lo: #7e5f26;
+  --color-sage: #9fad88;
+  --color-honey: #f4c787;
+  --color-terracotta: #d49173;
+  --color-sky: #a8c6d2;
 
-  --color-cream: #f4eee2;
+  --color-ivory: #faf3eb;
+  --color-paper: #ffffff;
 
-  --color-emerald-700: #8fe0b8;
-  --color-rose-700: #f2a091;
+  --color-emerald-700: #2f6b4f;
+  --color-rose-700: #a65138;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
     overflow-x: clip;
   }
 
@@ -73,21 +73,8 @@
     min-width: 320px;
     margin: 0;
     overflow-x: clip;
-    background-color: #082019;
-    background-image:
-      radial-gradient(
-        60vmax 60vmax at 10% -10%,
-        rgba(28, 100, 80, 0.55),
-        transparent 65%
-      ),
-      radial-gradient(
-        46vmax 46vmax at 96% 30%,
-        rgba(13, 74, 68, 0.42),
-        transparent 66%
-      ),
-      linear-gradient(165deg, #082019 0%, #04150f 48%, #082019 100%);
-    background-attachment: fixed;
-    color: var(--color-cream);
+    background-color: var(--color-ivory);
+    color: var(--color-forest);
     font-family: var(--font-ui);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -95,65 +82,33 @@
   }
 
   ::selection {
-    background: rgba(201, 162, 76, 0.35);
-    color: #f4eee2;
+    background: rgba(159, 173, 136, 0.45);
+    color: var(--color-forest);
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-gold-hi);
+    outline: 2px solid var(--color-forest);
     outline-offset: 3px;
     border-radius: 10px;
   }
 }
 
 .dr-card {
-  padding: 7px;
-  border: 1px solid rgba(201, 162, 76, 0.16);
-  border-radius: 26px;
-  background: linear-gradient(
-    168deg,
-    rgba(201, 162, 76, 0.1),
-    rgba(201, 162, 76, 0.02) 55%,
-    transparent
-  );
-  box-shadow: 0 30px 60px -38px rgba(0, 0, 0, 0.95);
-  transition: border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0;
+  border: 1px solid rgba(53, 83, 68, 0.1);
+  border-radius: 24px;
+  background: var(--color-paper);
+  box-shadow: 0 10px 30px rgba(53, 83, 68, 0.07);
+  transition: border-color 0.3s ease;
 }
 
 .dr-card:hover {
-  border-color: rgba(201, 162, 76, 0.28);
+  border-color: rgba(53, 83, 68, 0.18);
 }
 
 .dr-card-core {
-  border: 1px solid rgba(240, 215, 154, 0.08);
-  border-radius: 19px;
-  background: linear-gradient(
-    168deg,
-    rgba(18, 56, 44, 0.78),
-    rgba(4, 21, 15, 0.92)
-  );
-  box-shadow: inset 0 1px 0 rgba(240, 215, 154, 0.16);
-}
-
-.dr-foil {
-  background: linear-gradient(
-    104deg,
-    #9a7629 0%,
-    #d9bb74 22%,
-    #fbeec6 40%,
-    #d2ae5f 56%,
-    #8f6d26 74%,
-    #e0c586 92%,
-    #a8832f 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dr-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
-  background-size: 140px 140px;
-  mix-blend-mode: overlay;
-  opacity: 0.05;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
 }

@@ -39,7 +39,7 @@ npm run format      # biome format --write
   Путь к стилям для Tailwind-правил: `./src/index.css`.
 - `vite.config.ts` — плагины `@vitejs/plugin-react`, `@tailwindcss/vite` и настройки Vitest.
 - `src/index.css` — точка входа Tailwind (`@import "tailwindcss";`), фирменные
-  токены (цвета, шрифты Prata/Manrope), `@font-face` и декоративные классы
-  (`.dr-card`, `.dr-foil`, `.dr-grain`).
+  токены бренда Juls Apart (цвета, шрифты Jost/Manrope), `@font-face` и классы
+  карточек (`.dr-card`, `.dr-card-core`).
 - `src/calculator/` — типы, дефолты, чистые расчёты (`parse.ts`, `format.ts`, `calc.ts`, `model.ts`) и UI-компоненты.
 - Рекомендуемое расширение для VS Code: `biomejs.biome`.
