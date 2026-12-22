@@ -88,6 +88,8 @@ export function buildResult(state: CalculatorState): ResultModel {
     longNet,
     utilities: costs.utilities,
     other: costs.other,
+    highMonths,
+    highNet: highMonth.net,
   });
   const npdLimitExceeded =
     state.taxMode.startsWith('npd') && annual.revenue > NPD_LIMIT;

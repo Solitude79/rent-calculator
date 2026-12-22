@@ -63,6 +63,52 @@ test('высокий сезон показывает обычный месяц, 
     screen.getByText('Высокий сезон: 100 220 ₽ × 3 мес.'),
   ).toBeInTheDocument();
   expect(screen.getByText('В среднем в месяц')).toBeInTheDocument();
+  expect(screen.getByText('Порог в обычный месяц')).toBeInTheDocument();
+  expect(screen.getByText('8 ноч./мес')).toBeInTheDocument();
+  expect(
+    screen.getByText(/Если в обычные месяцы загрузка упадёт ниже 8 ночей/),
+  ).toBeInTheDocument();
+});
+
+test('высокий сезон покрывает разницу — порог 0 без «ниже 0»', () => {
+  const m = buildResult({
+    ...DEFAULTS,
+    highSeason: true,
+    highMonths: '3',
+    highPrice: '20000',
+    highNights: '26',
+  });
+  render(<ResultPanel model={m} />);
+  expect(screen.getByText('0 ноч./мес')).toBeInTheDocument();
+  expect(
+    screen.getByText(/выгоднее долгосрочной даже при нулевой загрузке/),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/ниже 0 ночей/)).not.toBeInTheDocument();
+});
+
+test('весь год высокий сезон — порог не применяется', () => {
+  const m = buildResult({
+    ...DEFAULTS,
+    highSeason: true,
+    highMonths: '12',
+    highPrice: '5500',
+    highNights: '26',
+  });
+  render(<ResultPanel model={m} />);
+  expect(
+    screen.getByRole('heading', { name: 'Высокий сезон' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByText('Обычный месяц')).not.toBeInTheDocument();
+  expect(screen.getByText('Чистый доход в высокий сезон')).toBeInTheDocument();
+  expect(screen.getByTestId('dr-net-month')).toHaveTextContent('100 220 ₽');
+  expect(
+    screen.queryByText(/Высокий сезон: .* × 12 мес\./),
+  ).not.toBeInTheDocument();
+  expect(screen.getByText('Порог в обычный месяц')).toBeInTheDocument();
+  expect(screen.getByText('не применяется')).toBeInTheDocument();
+  expect(
+    screen.getByText(/Высокий сезон выбран на все 12 месяцев/),
+  ).toBeInTheDocument();
 });
 
 test('минус и лимит НПД', () => {

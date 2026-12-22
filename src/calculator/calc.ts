@@ -16,6 +16,8 @@ export interface BreakEvenArgs {
   longNet: number;
   utilities: number;
   other: number;
+  highMonths: number;
+  highNet: number;
 }
 
 export function computeMonth(
@@ -90,8 +92,25 @@ export function breakEvenNights(args: BreakEvenArgs): number {
     args.price * (1 - args.commission - args.taxRate) -
     args.cleaning / Math.max(1, args.stayLength) -
     tourist;
+  const fixedCosts = args.utilities + args.other;
+  const highMonths = Math.min(12, Math.max(0, args.highMonths));
+  const ordinaryMonths = 12 - highMonths;
 
-  return nightProfit > 0
-    ? (args.longNet + args.utilities + args.other) / nightProfit
-    : Infinity;
+  if (ordinaryMonths === 0) {
+    return args.highNet >= args.longNet ? 0 : Infinity;
+  }
+
+  if (nightProfit <= 0) {
+    const averageNetAtZero =
+      (ordinaryMonths * -fixedCosts + highMonths * args.highNet) / 12;
+    return averageNetAtZero >= args.longNet ? 0 : Infinity;
+  }
+
+  const requiredNights =
+    (12 * args.longNet -
+      highMonths * args.highNet +
+      ordinaryMonths * fixedCosts) /
+    (ordinaryMonths * nightProfit);
+
+  return Math.max(0, requiredNights);
 }

@@ -48,6 +48,26 @@ test('высокий сезон', () => {
   expect(r.highMonths).toBe(3);
   expect(r.diff).toBeCloseTo(694680 / 12 - 33980, 5);
 });
+test('высокий сезон учитывается в пороге выгодности', () => {
+  const r = withState({
+    highSeason: true,
+    highMonths: '3',
+    highPrice: '5500',
+    highNights: '26',
+  });
+  expect(r.breakEven).toBeCloseTo(7.2297, 3);
+  expect(Math.ceil(r.breakEven)).toBe(8);
+});
+test('граница 7/8 ночей соответствует годовой разнице', () => {
+  const season = {
+    highSeason: true,
+    highMonths: '3',
+    highPrice: '5500',
+    highNights: '26',
+  };
+  expect(withState({ ...season, nights: '7' }).diff).toBeLessThan(0);
+  expect(withState({ ...season, nights: '8' }).diff).toBeGreaterThan(0);
+});
 test('высокий сезон ограничен 12 месяцами', () => {
   expect(withState({ highSeason: true, highMonths: '20' }).highMonths).toBe(12);
 });

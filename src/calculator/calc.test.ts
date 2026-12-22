@@ -101,8 +101,64 @@ test('долгосрочная и точка окупаемости', () => {
       longNet: 31600,
       utilities: 6000,
       other: 2000,
+      highMonths: 0,
+      highNet: 0,
     }),
   ).toBeCloseTo(15.3488, 3);
+});
+test('порог с высоким сезоном учитывает годовой доход', () => {
+  expect(
+    breakEvenNights({
+      price: 4000,
+      commission: 0.12,
+      taxRate: 0.04,
+      cleaning: 1000,
+      stayLength: 2.5,
+      touristInPrice: false,
+      touristRate: 0,
+      longNet: 33980,
+      utilities: 7000,
+      other: 2500,
+      highMonths: 3,
+      highNet: 100220,
+    }),
+  ).toBeCloseTo(7.2297, 3);
+});
+test('высокий сезон сам покрывает разницу — порог 0', () => {
+  expect(
+    breakEvenNights({
+      price: 4000,
+      commission: 0.12,
+      taxRate: 0.04,
+      cleaning: 1000,
+      stayLength: 2.5,
+      touristInPrice: false,
+      touristRate: 0,
+      longNet: 33980,
+      utilities: 7000,
+      other: 2500,
+      highMonths: 3,
+      highNet: 200000,
+    }),
+  ).toBe(0);
+});
+test('нет прибыли с ночи и сезон не покрывает разницу — бесконечность', () => {
+  expect(
+    breakEvenNights({
+      price: 100,
+      commission: 0.12,
+      taxRate: 0.04,
+      cleaning: 1000,
+      stayLength: 2.5,
+      touristInPrice: false,
+      touristRate: 0,
+      longNet: 33980,
+      utilities: 7000,
+      other: 2500,
+      highMonths: 3,
+      highNet: 0,
+    }),
+  ).toBe(Infinity);
 });
 test('нет прибыли с ночи — бесконечность', () => {
   expect(
@@ -117,6 +173,8 @@ test('нет прибыли с ночи — бесконечность', () => {
       longNet: 31600,
       utilities: 6000,
       other: 2000,
+      highMonths: 0,
+      highNet: 0,
     }),
   ).toBe(Infinity);
 });
