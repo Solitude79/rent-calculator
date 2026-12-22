@@ -1,8 +1,11 @@
 import {
   breakEvenNights,
+  breakEvenNightsNdfl,
   computeAnnual,
   computeLongTerm,
+  computeLongTermNdfl,
   computeMonth,
+  ndflTax,
 } from './calc';
 import { TAX_MODES } from './defaults';
 import { parseNumber } from './parse';
@@ -40,9 +43,21 @@ export function buildResult(state: CalculatorState): ResultModel {
       ? Math.min(MAX_NIGHTS, parseNumber(state.nights))
       : Math.min(MAX_NIGHTS, (parseNumber(state.loadPct) / 100) * MAX_NIGHTS);
   const loadPct = (nights / MAX_NIGHTS) * 100;
+  const highPrice = parseNumber(state.highPrice);
+  const highNights = Math.min(MAX_NIGHTS, parseNumber(state.highNights));
+  const highMonths = state.highSeason
+    ? Math.min(12, Math.floor(parseNumber(state.highMonths)))
+    : 0;
 
   const commission = averageCommission(state.channels);
-  const taxRate = taxRateOf(state);
+  const isNdfl = state.taxMode === 'ndfl13';
+  const annualRevenue =
+    price * nights * (12 - highMonths) + highPrice * highNights * highMonths;
+  const taxRate = isNdfl
+    ? annualRevenue > 0
+      ? ndflTax(annualRevenue) / annualRevenue
+      : 0
+    : taxRateOf(state);
   const touristRate = state.touristEnabled
     ? parseNumber(state.touristRate) / 100
     : 0;
@@ -60,37 +75,46 @@ export function buildResult(state: CalculatorState): ResultModel {
 
   const month = computeMonth({ price, nights }, costs);
   const highMonth = computeMonth(
-    {
-      price: parseNumber(state.highPrice),
-      nights: Math.min(MAX_NIGHTS, parseNumber(state.highNights)),
-    },
+    { price: highPrice, nights: highNights },
     costs,
   );
-  const highMonths = state.highSeason
-    ? Math.min(12, Math.floor(parseNumber(state.highMonths)))
-    : 0;
   const annual = computeAnnual(month, highMonth, highMonths);
 
-  const longNet = computeLongTerm(
-    parseNumber(state.longRate),
-    parseNumber(state.longExpenses),
-    taxRate,
-  );
+  const longRate = parseNumber(state.longRate);
+  const longExpenses = parseNumber(state.longExpenses);
+  const longNet = isNdfl
+    ? computeLongTermNdfl(longRate, longExpenses)
+    : computeLongTerm(longRate, longExpenses, taxRate);
   const diff = annual.avgNet - longNet;
-  const breakEven = breakEvenNights({
-    price,
-    commission,
-    taxRate,
-    cleaning: costs.cleaning,
-    stayLength: costs.stayLength,
-    touristInPrice: costs.touristInPrice,
-    touristRate: costs.touristRate,
-    longNet,
-    utilities: costs.utilities,
-    other: costs.other,
-    highMonths,
-    highNet: highMonth.net,
-  });
+  const breakEven = isNdfl
+    ? breakEvenNightsNdfl({
+        price,
+        commission,
+        cleaning: costs.cleaning,
+        stayLength: costs.stayLength,
+        touristInPrice: costs.touristInPrice,
+        touristRate: costs.touristRate,
+        longNet,
+        utilities: costs.utilities,
+        other: costs.other,
+        highPrice,
+        highNights,
+        highMonths,
+      })
+    : breakEvenNights({
+        price,
+        commission,
+        taxRate,
+        cleaning: costs.cleaning,
+        stayLength: costs.stayLength,
+        touristInPrice: costs.touristInPrice,
+        touristRate: costs.touristRate,
+        longNet,
+        utilities: costs.utilities,
+        other: costs.other,
+        highMonths,
+        highNet: highMonth.net,
+      });
   const npdLimitExceeded =
     state.taxMode.startsWith('npd') && annual.revenue > NPD_LIMIT;
 

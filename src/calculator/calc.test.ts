@@ -1,8 +1,11 @@
 import {
   breakEvenNights,
+  breakEvenNightsNdfl,
   computeAnnual,
   computeLongTerm,
+  computeLongTermNdfl,
   computeMonth,
+  ndflTax,
 } from './calc';
 
 const BASE_COSTS = {
@@ -86,6 +89,74 @@ test('год с высоким сезоном 3 месяца', () => {
   expect(high.net).toBe(91840);
   expect(a).toMatchObject({ revenue: 957000, net: 621480, highMonths: 3 });
   expect(a.avgNet).toBeCloseTo(51790, 5);
+});
+test('НДФЛ 13–22 % по прогрессивной шкале', () => {
+  expect(ndflTax(0)).toBe(0);
+  expect(ndflTax(2_400_000)).toBe(312_000);
+  expect(ndflTax(3_000_000)).toBe(402_000);
+  expect(ndflTax(5_000_000)).toBe(702_000);
+  expect(ndflTax(6_000_000)).toBe(882_000);
+  expect(ndflTax(20_000_000)).toBe(3_402_000);
+  expect(ndflTax(50_000_000)).toBe(9_402_000);
+  expect(ndflTax(60_000_000)).toBe(11_602_000);
+});
+test('долгосрочная аренда на НДФЛ считается по своей годовой базе', () => {
+  expect(computeLongTermNdfl(200_000, 2_000)).toBe(172_000);
+  expect(computeLongTermNdfl(300_000, 2_000)).toBe(257_000);
+});
+test('порог на НДФЛ ниже 2,4 млн совпадает с плоской ставкой 13 %', () => {
+  expect(
+    breakEvenNightsNdfl({
+      price: 4000,
+      commission: 0.12,
+      cleaning: 1000,
+      stayLength: 2.5,
+      touristInPrice: false,
+      touristRate: 0,
+      longNet: 30560,
+      utilities: 7000,
+      other: 2500,
+      highPrice: 5500,
+      highNights: 26,
+      highMonths: 0,
+    }),
+  ).toBeCloseTo(15.4077, 3);
+});
+test('порог на НДФЛ выше 2,4 млн учитывает прогрессию', () => {
+  expect(
+    breakEvenNightsNdfl({
+      price: 10000,
+      commission: 0.12,
+      cleaning: 1000,
+      stayLength: 2.5,
+      touristInPrice: false,
+      touristRate: 0,
+      longNet: 200000,
+      utilities: 7000,
+      other: 2500,
+      highPrice: 10000,
+      highNights: 0,
+      highMonths: 0,
+    }),
+  ).toBeCloseTo(29.7826, 3);
+});
+test('порог на НДФЛ не завышается на целой границе', () => {
+  const nights = breakEvenNightsNdfl({
+    price: 10000,
+    commission: 0,
+    cleaning: 0,
+    stayLength: 2.5,
+    touristInPrice: false,
+    touristRate: 0,
+    longNet: 216500,
+    utilities: 0,
+    other: 0,
+    highPrice: 0,
+    highNights: 0,
+    highMonths: 0,
+  });
+  expect(nights).toBeCloseTo(25, 9);
+  expect(Math.ceil(nights)).toBe(25);
 });
 test('долгосрочная и точка окупаемости', () => {
   expect(computeLongTerm(35000, 2000, 0.04)).toBe(31600);

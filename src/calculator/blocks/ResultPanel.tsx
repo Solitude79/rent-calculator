@@ -65,6 +65,28 @@ export function ResultPanel({ model }: ResultPanelProps) {
               : 'В месяц'}
         </h2>
 
+        {model.npdLimitExceeded ? (
+          <div
+            role="alert"
+            data-testid="dr-npd-limit-warning"
+            className="rounded-2xl border-2 border-rose-700/45 bg-terracotta/20 p-4 text-[13px] leading-relaxed text-rose-700"
+          >
+            <p className="text-sm font-semibold">
+              НПД применять нельзя — результат недействителен
+            </p>
+            <p className="mt-1.5">
+              Выручка за год {formatRub(annual.revenue)} — больше лимита НПД 2,4
+              млн ₽. С таким оборотом самозанятость не подходит: нужен статус ИП
+              или другой налоговый режим.
+            </p>
+            <p className="mt-1.5">
+              Налог в расчёте всё ещё посчитан по ставке НПД{' '}
+              {formatPercent(costs.taxRate * 100)}. Выберите НДФЛ или УСН, чтобы
+              увидеть корректные цифры.
+            </p>
+          </div>
+        ) : null}
+
         <div className="space-y-2">
           <ResultRow
             label={
@@ -172,13 +194,6 @@ export function ResultPanel({ model }: ResultPanelProps) {
         <p className="rounded-r-xl border-l-2 border-sage bg-sage/15 py-2.5 pr-3 pl-3.5 text-[13px] leading-relaxed text-forest">
           {explanation}
         </p>
-
-        {model.npdLimitExceeded ? (
-          <p className="rounded-2xl border border-rose-700/30 bg-terracotta/15 p-3.5 text-[13px] leading-relaxed text-rose-700">
-            Выручка за год {formatRub(annual.revenue)} — больше лимита НПД 2,4
-            млн ₽. С таким оборотом самозанятость не подходит: нужен статус ИП.
-          </p>
-        ) : null}
 
         <p className="text-[11px] leading-relaxed text-forest-muted">
           Месяц считается как 30 ночей. Ипотека, амортизация мебели и простой на

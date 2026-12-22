@@ -88,6 +88,13 @@ export function TaxBlock({
           не уменьшают.
         </p>
 
+        {taxMode === 'ndfl13' ? (
+          <p className="text-xs leading-relaxed text-forest-muted">
+            НДФЛ считается по прогрессивной шкале 13–22 % от годовой выручки. В
+            итогах показывается эффективная ставка.
+          </p>
+        ) : null}
+
         <div className="space-y-3">
           <label className={checkboxLabelClass}>
             <input

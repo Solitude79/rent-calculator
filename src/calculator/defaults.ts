@@ -16,7 +16,7 @@ export const TAX_MODES: TaxMode[] = [
   { id: 'npd4', label: 'НПД 4 % — гости физлица', rate: 4 },
   { id: 'npd6', label: 'НПД 6 % — платят ИП и компании', rate: 6 },
   { id: 'usn6', label: 'УСН «доходы» 6 %', rate: 6 },
-  { id: 'ndfl13', label: 'НДФЛ 13 % — без статуса', rate: 13 },
+  { id: 'ndfl13', label: 'НДФЛ 13–22 % — без статуса', rate: 13 },
   { id: 'custom', label: 'Своя ставка', rate: 0 },
 ];
 

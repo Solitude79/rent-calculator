@@ -20,6 +20,47 @@ export interface BreakEvenArgs {
   highNet: number;
 }
 
+export interface NdflBreakEvenArgs {
+  price: number;
+  commission: number;
+  cleaning: number;
+  stayLength: number;
+  touristInPrice: boolean;
+  touristRate: number;
+  longNet: number;
+  utilities: number;
+  other: number;
+  highPrice: number;
+  highNights: number;
+  highMonths: number;
+}
+
+const NDFL_BRACKETS = [
+  { upTo: 2_400_000, rate: 0.13 },
+  { upTo: 5_000_000, rate: 0.15 },
+  { upTo: 20_000_000, rate: 0.18 },
+  { upTo: 50_000_000, rate: 0.2 },
+  { upTo: Infinity, rate: 0.22 },
+] as const;
+
+const MAX_BREAK_EVEN_NIGHTS = 30;
+
+export function ndflTax(annualIncome: number): number {
+  const income = Math.max(0, annualIncome);
+  let tax = 0;
+  let lower = 0;
+
+  for (const { upTo, rate } of NDFL_BRACKETS) {
+    if (income <= lower) break;
+    const upper = Math.min(income, upTo);
+    tax += (upper - lower) * rate;
+    if (income <= upTo) break;
+    lower = upTo;
+  }
+
+  return tax;
+}
+
 export function computeMonth(
   { price, nights }: MonthInput,
   costs: Costs,
@@ -83,6 +124,13 @@ export function computeLongTerm(
   return longRate * (1 - taxRate) - longExpenses;
 }
 
+export function computeLongTermNdfl(
+  longRate: number,
+  longExpenses: number,
+): number {
+  return longRate - ndflTax(longRate * 12) / 12 - longExpenses;
+}
+
 export function breakEvenNights(args: BreakEvenArgs): number {
   const tourist =
     args.touristInPrice && args.touristRate > 0
@@ -113,4 +161,46 @@ export function breakEvenNights(args: BreakEvenArgs): number {
     (ordinaryMonths * nightProfit);
 
   return Math.max(0, requiredNights);
+}
+
+export function breakEvenNightsNdfl(args: NdflBreakEvenArgs): number {
+  const highMonths = Math.min(12, Math.max(0, args.highMonths));
+  const ordinaryMonths = 12 - highMonths;
+  const costs: Costs = {
+    stayLength: args.stayLength,
+    cleaning: args.cleaning,
+    utilities: args.utilities,
+    other: args.other,
+    commission: args.commission,
+    taxRate: 0,
+    touristRate: args.touristRate,
+    touristInPrice: args.touristInPrice,
+  };
+  const highMonth = computeMonth(
+    { price: args.highPrice, nights: Math.max(0, args.highNights) },
+    costs,
+  );
+  const targetAnnual = args.longNet * 12;
+
+  const annualNet = (nights: number) => {
+    const base = computeMonth({ price: args.price, nights }, costs);
+    const annualRevenue =
+      base.revenue * ordinaryMonths + highMonth.revenue * highMonths;
+    const preTaxNet = base.net * ordinaryMonths + highMonth.net * highMonths;
+    return preTaxNet - ndflTax(annualRevenue);
+  };
+
+  if (annualNet(0) >= targetAnnual) return 0;
+  if (ordinaryMonths === 0) return Infinity;
+  if (annualNet(MAX_BREAK_EVEN_NIGHTS) < targetAnnual) return Infinity;
+
+  let low = 0;
+  let high = MAX_BREAK_EVEN_NIGHTS;
+  for (let i = 0; i < 60; i++) {
+    const mid = (low + high) / 2;
+    if (annualNet(mid) >= targetAnnual) high = mid;
+    else low = mid;
+  }
+
+  return high;
 }

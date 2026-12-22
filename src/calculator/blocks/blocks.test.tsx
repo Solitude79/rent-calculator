@@ -57,6 +57,51 @@ test('TaxBlock: своя ставка появляется только для c
   expect(screen.getByLabelText('Своя ставка налога, %')).toHaveValue('6');
 });
 
+test('TaxBlock: НДФЛ подписан с прогрессивной шкалой', () => {
+  render(
+    <TaxBlock
+      taxMode="npd4"
+      onTaxModeChange={vi.fn()}
+      customTaxRate="6"
+      onCustomTaxRateChange={vi.fn()}
+      touristEnabled={false}
+      onTouristEnabledChange={vi.fn()}
+      touristRate="2"
+      onTouristRateChange={vi.fn()}
+      touristInPrice={false}
+      onTouristInPriceChange={vi.fn()}
+    />,
+  );
+  expect(
+    screen.getByRole('option', { name: 'НДФЛ 13–22 % — без статуса' }),
+  ).toBeInTheDocument();
+});
+
+test('TaxBlock: для НДФЛ поясняется прогрессивная шкала и эффективная ставка', () => {
+  const props = {
+    taxMode: 'npd4' as const,
+    onTaxModeChange: vi.fn(),
+    customTaxRate: '6',
+    onCustomTaxRateChange: vi.fn(),
+    touristEnabled: false,
+    onTouristEnabledChange: vi.fn(),
+    touristRate: '2',
+    onTouristRateChange: vi.fn(),
+    touristInPrice: false,
+    onTouristInPriceChange: vi.fn(),
+  };
+  const { rerender } = render(<TaxBlock {...props} />);
+  expect(
+    screen.queryByText(/прогрессивной шкале НДФЛ/),
+  ).not.toBeInTheDocument();
+  rerender(<TaxBlock {...props} taxMode="ndfl13" />);
+  expect(
+    screen.getByText(
+      'НДФЛ считается по прогрессивной шкале 13–22 % от годовой выручки. В итогах показывается эффективная ставка.',
+    ),
+  ).toBeInTheDocument();
+});
+
 test('TaxBlock: поля тур. налога появляются по чекбоксу', async () => {
   const onTouristEnabledChange = vi.fn();
   const props = {

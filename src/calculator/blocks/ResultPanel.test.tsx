@@ -131,6 +131,55 @@ test('минус и лимит НПД', () => {
   expect(screen.getByText(/больше лимита НПД 2,4 млн/)).toBeInTheDocument();
 });
 
+test('превышение лимита НПД — заметное предупреждение о недействительности результата', () => {
+  const overLimit = buildResult({
+    ...DEFAULTS,
+    price: '10000',
+    loadMode: 'nights',
+    nights: '30',
+  });
+  const { rerender } = render(<ResultPanel model={buildResult(DEFAULTS)} />);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+  rerender(<ResultPanel model={overLimit} />);
+  const warning = screen.getByRole('alert');
+  expect(warning).toHaveTextContent(
+    'НПД применять нельзя — результат недействителен',
+  );
+  expect(warning).toHaveTextContent('больше лимита НПД 2,4 млн ₽');
+  expect(warning).toHaveTextContent(
+    'Налог в расчёте всё ещё посчитан по ставке НПД 4 %. Выберите НДФЛ или УСН, чтобы увидеть корректные цифры.',
+  );
+  expect(screen.getByTestId('dr-net-month')).toHaveTextContent('230 500 ₽');
+  expect(screen.getByTestId('dr-net-year')).toHaveTextContent('2 766 000 ₽');
+});
+
+test('предупреждение о лимите НПД не показывается на УСН', () => {
+  const m = buildResult({
+    ...DEFAULTS,
+    taxMode: 'usn6',
+    price: '10000',
+    loadMode: 'nights',
+    nights: '30',
+  });
+  render(<ResultPanel model={m} />);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+test('НДФЛ показывает эффективную ставку и налог по шкале', () => {
+  const m = buildResult({
+    ...DEFAULTS,
+    taxMode: 'ndfl13',
+    price: '10000',
+    loadMode: 'nights',
+    nights: '30',
+  });
+  render(<ResultPanel model={m} />);
+  expect(screen.getByText('Налог 13,7 %')).toBeInTheDocument();
+  expect(screen.getByText('− 41 000 ₽')).toBeInTheDocument();
+  expect(screen.getByTestId('dr-net-month')).toHaveTextContent('201 500 ₽');
+});
+
 test('бесконечная окупаемость — «не догоняет»', () => {
   render(<ResultPanel model={buildResult({ ...DEFAULTS, price: '100' })} />);
   expect(screen.getByText('не догоняет')).toBeInTheDocument();
